@@ -197,28 +197,3 @@ details.card[open] summary > p { display: none; }
 @media (max-width: 640px) {
   .news-item { flex-direction: column; gap: 0.15rem; }
 }
-
-/* ---------- Lab member cards (bio opens on click) ---------- */
-.member-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.4rem; align-items: start;
-}
-.member {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
-}
-.member:hover, .member[open] { border-color: #cfd9d3; box-shadow: 0 4px 16px rgba(33, 48, 58, 0.08); }
-.member summary {
-  list-style: none; cursor: pointer; display: flex; gap: 1.2rem; align-items: center;
-  padding: 1.3rem 1.4rem;
-}
-.member summary::-webkit-details-marker { display: none; }
-.member summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 14px; }
-.member .avatar { width: 96px; height: 96px; }
-.member-text { display: flex; flex-direction: column; }
-.member-name { font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; font-weight: 600; color: var(--ink); }
-.member .role { color: var(--coral); font-weight: 600; margin: 0.1rem 0 0.45rem; }
-.member-toggle { color: var(--teal); font-size: 0.92rem; font-weight: 600; }
-.member-toggle::after { content: "Read bio +"; }
-.member[open] .member-toggle::after { content: "Hide bio \2212"; }
-.member-bio { padding: 0 1.4rem 1.4rem; color: var(--ink-soft); margin: 0; }
