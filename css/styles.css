@@ -323,14 +323,14 @@ ul.pubs strong { color: var(--ink); }
 
 /* Lab members: compact cards, bio opens on click */
 .member-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.4rem; align-items: start;
 }
 .member { display: block; padding: 0; cursor: pointer; transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease); }
 .member:hover, .member[open] { box-shadow: var(--shadow-md); border-color: #d6e3df; }
 .member summary {
   list-style: none; display: flex; gap: 1.3rem; align-items: center;
-  padding: 1.4rem 1.5rem;
+  padding: 1.4rem 1.5rem; min-height: 148px; box-sizing: border-box;
 }
 .member summary::-webkit-details-marker { display: none; }
 .member summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: var(--radius); }
@@ -462,6 +462,8 @@ details.card[open] { border-color: rgba(14, 107, 99, 0.3); box-shadow: var(--sha
   section.band { padding: 3rem 0; }
   .person { padding: 1.3rem; }
   .member { padding: 0; }
+  .member-grid { grid-template-columns: 1fr; }
+  .member summary { min-height: 160px; }
   .member summary { padding: 1.2rem; gap: 1rem; }
   .member .avatar { width: 80px; height: 80px; }
   .member-bio { padding: 0 1.2rem 1.2rem; }
